@@ -1,8 +1,8 @@
 {
-  "version": 3,
+  "version": 4,
   "meta": {
     "grade": 3,
-    "title": "小学三年级数量关系式训练题库（12道种子题）"
+    "title": "小学三年级数量关系式训练题库（30道精选）"
   },
   "questions": [
     {
@@ -310,7 +310,7 @@
       },
       "steps": [
         {
-          "stepTitle": "第 1 步：先找桥梁（蛋糕总块数）",
+          "stepTitle": "第 1 步：先找中间量",
           "equation": "6 × 3 = 18",
           "equationChoices": ["6 × 3 = 18", "6 + 3 = 9", "6 ÷ 3 = 2"],
           "operator": "×",
@@ -325,7 +325,7 @@
           "distractors": ["小朋友人数", "每人分到块数"]
         },
         {
-          "stepTitle": "第 2 步：用桥梁算结果（每人分几块）",
+          "stepTitle": "第 2 步：用中间量求结果",
           "equation": "18 ÷ 9 = 2",
           "equationChoices": ["18 ÷ 9 = 2", "18 × 9 = 162", "18 − 9 = 9"],
           "operator": "÷",
@@ -363,7 +363,7 @@
       },
       "steps": [
         {
-          "stepTitle": "第 1 步：先找桥梁（笔记本总本数）",
+          "stepTitle": "第 1 步：先找中间量",
           "equation": "4 × 5 = 20",
           "equationChoices": ["4 × 5 = 20", "4 + 5 = 9", "5 − 4 = 1"],
           "operator": "×",
@@ -378,7 +378,7 @@
           "distractors": ["班级数", "每班分到本数"]
         },
         {
-          "stepTitle": "第 2 步：用桥梁算结果（每班分几本）",
+          "stepTitle": "第 2 步：用中间量求结果",
           "equation": "20 ÷ 2 = 10",
           "equationChoices": ["20 ÷ 2 = 10", "20 × 2 = 40", "20 − 2 = 18"],
           "operator": "÷",
@@ -416,7 +416,7 @@
       },
       "steps": [
         {
-          "stepTitle": "第 1 步：先找桥梁（买钢笔总价）",
+          "stepTitle": "第 1 步：先找中间量",
           "equation": "8 × 3 = 24",
           "equationChoices": ["8 × 3 = 24", "8 + 3 = 11", "8 − 3 = 5"],
           "operator": "×",
@@ -431,7 +431,7 @@
           "distractors": ["付出的钱", "找回的钱"]
         },
         {
-          "stepTitle": "第 2 步：用桥梁算结果（应找回多少元）",
+          "stepTitle": "第 2 步：用中间量求结果",
           "equation": "50 − 24 = 26",
           "equationChoices": ["50 − 24 = 26", "50 + 24 = 74", "50 − 8 = 42"],
           "operator": "−",
@@ -469,7 +469,7 @@
       },
       "steps": [
         {
-          "stepTitle": "第 1 步：先找桥梁（参加总人数）",
+          "stepTitle": "第 1 步：先找中间量",
           "equation": "16 + 14 = 30",
           "equationChoices": ["16 + 14 = 30", "16 − 14 = 2", "16 + 14 + 5 = 35"],
           "operator": "+",
@@ -484,7 +484,7 @@
           "distractors": ["每组人数", "分成的组数"]
         },
         {
-          "stepTitle": "第 2 步：用桥梁算结果（一共分几组）",
+          "stepTitle": "第 2 步：用中间量求结果",
           "equation": "30 ÷ 5 = 6",
           "equationChoices": ["30 ÷ 5 = 6", "30 − 5 = 25", "30 × 5 = 150"],
           "operator": "÷",
@@ -500,6 +500,846 @@
         }
       ],
       "hintText": "要按每 5 人分组，得先知道男女生一共有多少人！先把男生 16 人和女生 14 人相加得到总人数，再除以每组 5 人。"
+    },
+    {
+      "id": "q13",
+      "category": "shopping",
+      "errorTag": "shopping_relation_mix",
+      "text": "每支铅笔 4 元，买 6 支铅笔一共需要多少元？",
+      "maskedText": "每支铅笔 ■ 元，买 ▲ 支铅笔一共需要多少元？",
+      "keywords": ["每支铅笔", "买", "一共需要多少元"],
+      "visual": {
+        "type": "equal_groups",
+        "groups": 6,
+        "perGroup": 4,
+        "unit": "元",
+        "itemLabel": "每支4元",
+        "totalLabel": "6支一共 ? 元",
+        "caption": "每支4元（单价）× 6支（数量）= 总价"
+      },
+      "steps": [
+        {
+          "stepTitle": "给算式穿衣服：找出每个数字的意思",
+          "equation": "4 × 6 = 24",
+          "equationChoices": ["4 × 6 = 24", "4 + 6 = 10", "6 − 4 = 2"],
+          "operator": "×",
+          "mapping": [
+            { "number": 4, "label": "铅笔单价" },
+            { "number": 6, "label": "购买数量" },
+            { "number": 24, "label": "铅笔总价" }
+          ],
+          "formula": ["铅笔单价", "×", "购买数量", "=", "铅笔总价"],
+          "abstractFormula": "单价 × 数量 = 总价",
+          "templateId": "shopping_find_total",
+          "distractors": ["付出的钱", "找回的钱"]
+        }
+      ],
+      "hintText": "每支铅笔 4 元是“单价”，买了 6 支是“数量”，求一共需要多少元就是求“总价”：单价乘数量，4 乘 6。"
+    },
+    {
+      "id": "q14",
+      "category": "shopping",
+      "errorTag": "shopping_relation_mix",
+      "text": "妈妈买 5 千克苹果一共花了 40 元，每千克苹果多少元？",
+      "maskedText": "妈妈买 ■ 千克苹果一共花了 ▲ 元，每千克苹果多少元？",
+      "keywords": ["买", "一共花了", "每千克苹果多少元"],
+      "visual": {
+        "type": "equal_groups",
+        "groups": 5,
+        "perGroup": "?",
+        "unit": "元",
+        "totalLabel": "5千克共40元",
+        "caption": "总价40元 ÷ 5千克（数量）= 每千克单价"
+      },
+      "steps": [
+        {
+          "stepTitle": "给算式穿衣服：找出每个数字的意思",
+          "equation": "40 ÷ 5 = 8",
+          "equationChoices": ["40 ÷ 5 = 8", "40 × 5 = 200", "40 − 5 = 35"],
+          "operator": "÷",
+          "mapping": [
+            { "number": 40, "label": "苹果总价" },
+            { "number": 5, "label": "购买数量" },
+            { "number": 8, "label": "苹果单价" }
+          ],
+          "formula": ["苹果总价", "÷", "购买数量", "=", "苹果单价"],
+          "abstractFormula": "总价 ÷ 数量 = 单价",
+          "templateId": "shopping_find_unit_price",
+          "distractors": ["找回的钱", "剩下的苹果"]
+        }
+      ],
+      "hintText": "已知一共花了 40 元（总价）和买了 5 千克（数量），求每千克多少元（单价），要用除法：总价除以数量，40 除以 5。"
+    },
+    {
+      "id": "q15",
+      "category": "shopping",
+      "errorTag": "shopping_relation_mix",
+      "text": "每个文具盒 9 元，乐乐带了 54 元，可以买几个这样的文具盒？",
+      "maskedText": "每个文具盒 ■ 元，乐乐带了 ▲ 元，可以买几个这样的文具盒？",
+      "keywords": ["每个文具盒", "带了", "可以买几个"],
+      "visual": {
+        "type": "equal_groups",
+        "groups": 6,
+        "groupsUnknown": true,
+        "perGroup": 9,
+        "unit": "元",
+        "totalLabel": "共有54元，能买 ? 个",
+        "caption": "54元（总价）里面有几个9元（单价）？用除法"
+      },
+      "steps": [
+        {
+          "stepTitle": "给算式穿衣服：找出每个数字的意思",
+          "equation": "54 ÷ 9 = 6",
+          "equationChoices": ["54 ÷ 9 = 6", "54 − 9 = 45", "54 + 9 = 63"],
+          "operator": "÷",
+          "mapping": [
+            { "number": 54, "label": "总钱数" },
+            { "number": 9, "label": "文具盒单价" },
+            { "number": 6, "label": "购买数量" }
+          ],
+          "formula": ["总钱数", "÷", "文具盒单价", "=", "购买数量"],
+          "abstractFormula": "总价 ÷ 单价 = 数量",
+          "templateId": "shopping_find_count",
+          "distractors": ["找回的钱", "文具盒总价"]
+        }
+      ],
+      "hintText": "看 54 元里能拿出几个 9 元，就是求“数量”。用总价除以单价：54 除以 9。"
+    },
+    {
+      "id": "q16",
+      "category": "motion",
+      "errorTag": "motion_relation_mix",
+      "text": "小明步行去公园，每分钟走 60 米，走了 5 分钟，一共走了多少米？",
+      "maskedText": "小明步行去公园，每分钟走 ■ 米，走了 ▲ 分钟，一共走了多少米？",
+      "keywords": ["每分钟走", "走了", "一共走了多少米"],
+      "visual": {
+        "type": "equal_groups",
+        "groups": 5,
+        "perGroup": 60,
+        "unit": "米",
+        "itemLabel": "每分60米",
+        "totalLabel": "5分钟一共走 ? 米",
+        "caption": "速度（60米/分）× 时间（5分钟）= 路程"
+      },
+      "steps": [
+        {
+          "stepTitle": "给算式穿衣服：找出每个数字的意思",
+          "equation": "60 × 5 = 300",
+          "equationChoices": ["60 × 5 = 300", "60 ÷ 5 = 12", "60 + 5 = 65"],
+          "operator": "×",
+          "mapping": [
+            { "number": 60, "label": "步行速度" },
+            { "number": 5, "label": "步行时间" },
+            { "number": 300, "label": "总路程" }
+          ],
+          "formula": ["步行速度", "×", "步行时间", "=", "总路程"],
+          "abstractFormula": "速度 × 时间 = 路程",
+          "templateId": "motion_find_distance",
+          "distractors": ["剩下的米数", "公园距离"]
+        }
+      ],
+      "hintText": "每分钟走 60 米是“速度”，走了 5 分钟是“时间”，求一共走了多少米就是求“路程”：速度乘时间，60 乘 5。"
+    },
+    {
+      "id": "q17",
+      "category": "motion",
+      "errorTag": "motion_relation_mix",
+      "text": "一辆小汽车 4 小时行驶了 240 千米，这辆小汽车平均每小时行驶多少千米？",
+      "maskedText": "一辆小汽车 ■ 小时行驶了 ▲ 千米，这辆小汽车平均每小时行驶多少千米？",
+      "keywords": ["行驶了", "平均每小时行驶多少千米"],
+      "visual": {
+        "type": "equal_groups",
+        "groups": 4,
+        "perGroup": "?",
+        "unit": "千米",
+        "totalLabel": "4小时共行驶240千米",
+        "caption": "总路程240千米 ÷ 4小时（时间）= 速度"
+      },
+      "steps": [
+        {
+          "stepTitle": "给算式穿衣服：找出每个数字的意思",
+          "equation": "240 ÷ 4 = 60",
+          "equationChoices": ["240 ÷ 4 = 60", "240 × 4 = 960", "240 − 4 = 236"],
+          "operator": "÷",
+          "mapping": [
+            { "number": 240, "label": "总路程" },
+            { "number": 4, "label": "行驶时间" },
+            { "number": 60, "label": "行驶速度" }
+          ],
+          "formula": ["总路程", "÷", "行驶时间", "=", "行驶速度"],
+          "abstractFormula": "路程 ÷ 时间 = 速度",
+          "templateId": "motion_find_speed",
+          "distractors": ["剩下千米数", "总时间"]
+        }
+      ],
+      "hintText": "已知总路程 240 千米和行驶时间 4 小时，求平均每小时行驶多少千米（速度），要用除法：路程除以时间，240 除以 4。"
+    },
+    {
+      "id": "q18",
+      "category": "motion",
+      "errorTag": "motion_relation_mix",
+      "text": "小红从家到学校有 420 米，她每分钟走 70 米，从家走到学校需要几分钟？",
+      "maskedText": "小红从家到学校有 ■ 米，她每分钟走 ▲ 米，从家走到学校需要几分钟？",
+      "keywords": ["从家到学校有", "每分钟走", "需要几分钟"],
+      "visual": {
+        "type": "equal_groups",
+        "groups": 6,
+        "groupsUnknown": true,
+        "perGroup": 70,
+        "unit": "米",
+        "totalLabel": "总路程420米，需 ? 分钟",
+        "caption": "总路程420米 ÷ 每分钟70米（速度）= 时间"
+      },
+      "steps": [
+        {
+          "stepTitle": "给算式穿衣服：找出每个数字的意思",
+          "equation": "420 ÷ 70 = 6",
+          "equationChoices": ["420 ÷ 70 = 6", "420 − 70 = 350", "420 + 70 = 490"],
+          "operator": "÷",
+          "mapping": [
+            { "number": 420, "label": "总路程" },
+            { "number": 70, "label": "步行速度" },
+            { "number": 6, "label": "步行时间" }
+          ],
+          "formula": ["总路程", "÷", "步行速度", "=", "步行时间"],
+          "abstractFormula": "路程 ÷ 速度 = 时间",
+          "templateId": "motion_find_time",
+          "distractors": ["相差米数", "往返路程"]
+        }
+      ],
+      "hintText": "看 420 米里有多少个 70 米，就是走了几分钟（时间）。用路程除以速度：420 除以 70。"
+    },
+    {
+      "id": "q19",
+      "category": "multiple_compound",
+      "errorTag": "multiple_plus_minus_order",
+      "bridgeWord": "梨树的整倍棵数",
+      "bridgeDistractors": ["梨树棵数", "多出的棵数", "桃树棵数"],
+      "text": "果园里有梨树 8 棵，桃树的棵数是梨树的 3 倍还多 5 棵，桃树有多少棵？",
+      "maskedText": "果园里有梨树 ■ 棵，桃树的棵数是梨树的 ▲ 倍还多 ● 棵，桃树有多少棵？",
+      "keywords": ["是梨树的", "倍还多", "桃树有多少棵"],
+      "visual": {
+        "type": "multiple_bar",
+        "baseLabel": "梨树",
+        "baseValue": "8棵",
+        "targetLabel": "桃树",
+        "targetValue": "?棵",
+        "multiple": 3,
+        "extraLabel": "多5棵",
+        "extraSign": "+",
+        "caption": "先算梨树的3倍（整倍棵数），再加上多出的5棵"
+      },
+      "steps": [
+        {
+          "stepTitle": "第 1 步：先找中间量",
+          "equation": "8 × 3 = 24",
+          "equationChoices": ["8 × 3 = 24", "8 + 3 = 11", "8 + 5 = 13"],
+          "operator": "×",
+          "mapping": [
+            { "number": 8, "label": "梨树棵数" },
+            { "number": 3, "label": "倍数" },
+            { "number": 24, "label": "梨树的整倍棵数" }
+          ],
+          "formula": ["梨树棵数", "×", "倍数", "=", "梨树的整倍棵数"],
+          "abstractFormula": "1倍数 × 倍数 = 几倍数",
+          "templateId": "multiple_find_target",
+          "distractors": ["多出的棵数", "桃树棵数"]
+        },
+        {
+          "stepTitle": "第 2 步：用中间量求结果",
+          "equation": "24 + 5 = 29",
+          "equationChoices": ["24 + 5 = 29", "24 − 5 = 19", "8 + 5 = 13"],
+          "operator": "+",
+          "mapping": [
+            { "number": 24, "label": "梨树的整倍棵数" },
+            { "number": 5, "label": "多出的棵数" },
+            { "number": 29, "label": "桃树棵数" }
+          ],
+          "formula": ["梨树的整倍棵数", "+", "多出的棵数", "=", "桃树棵数"],
+          "abstractFormula": "几倍数 + 多出的数 = 最终数量",
+          "templateId": "multiple_plus_extra",
+          "distractors": ["梨树棵数", "倍数"]
+        }
+      ],
+      "hintText": "“3 倍还多 5 棵”要分两步算：先算梨树的 3 倍（8 乘 3 等于 24 棵），再加上多出的 5 棵。"
+    },
+    {
+      "id": "q20",
+      "category": "multiple_compound",
+      "errorTag": "multiple_plus_minus_order",
+      "bridgeWord": "小红的整倍下数",
+      "bridgeDistractors": ["小红跳的下数", "多出的下数", "小华跳的下数"],
+      "text": "跳绳比赛中，小红跳了 9 下，小华跳的是小红的 4 倍还多 6 下，小华跳了多少下？",
+      "maskedText": "跳绳比赛中，小红跳了 ■ 下，小华跳的是小红的 ▲ 倍还多 ● 下，小华跳了多少下？",
+      "keywords": ["是小红的", "倍还多", "小华跳了多少下"],
+      "visual": {
+        "type": "multiple_bar",
+        "baseLabel": "小红",
+        "baseValue": "9下",
+        "targetLabel": "小华",
+        "targetValue": "?下",
+        "multiple": 4,
+        "extraLabel": "多6下",
+        "extraSign": "+",
+        "caption": "先算小红的4倍（整倍下数），再加上多出的6下"
+      },
+      "steps": [
+        {
+          "stepTitle": "第 1 步：先找中间量",
+          "equation": "9 × 4 = 36",
+          "equationChoices": ["9 × 4 = 36", "9 + 4 = 13", "9 + 6 = 15"],
+          "operator": "×",
+          "mapping": [
+            { "number": 9, "label": "小红跳的下数" },
+            { "number": 4, "label": "倍数" },
+            { "number": 36, "label": "小红的整倍下数" }
+          ],
+          "formula": ["小红跳的下数", "×", "倍数", "=", "小红的整倍下数"],
+          "abstractFormula": "1倍数 × 倍数 = 几倍数",
+          "templateId": "multiple_find_target",
+          "distractors": ["多出的下数", "小华跳的下数"]
+        },
+        {
+          "stepTitle": "第 2 步：用中间量求结果",
+          "equation": "36 + 6 = 42",
+          "equationChoices": ["36 + 6 = 42", "36 − 6 = 30", "9 + 6 = 15"],
+          "operator": "+",
+          "mapping": [
+            { "number": 36, "label": "小红的整倍下数" },
+            { "number": 6, "label": "多出的下数" },
+            { "number": 42, "label": "小华跳的下数" }
+          ],
+          "formula": ["小红的整倍下数", "+", "多出的下数", "=", "小华跳的下数"],
+          "abstractFormula": "几倍数 + 多出的数 = 最终数量",
+          "templateId": "multiple_plus_extra",
+          "distractors": ["小红跳的下数", "倍数"]
+        }
+      ],
+      "hintText": "先别把 9 和 6 直接相加！要先算出小红的 4 倍（9 乘 4），再把多出的 6 下加进去。"
+    },
+    {
+      "id": "q21",
+      "category": "multiple_compound",
+      "errorTag": "multiple_plus_minus_order",
+      "bridgeWord": "蓝气球的整倍个数",
+      "bridgeDistractors": ["蓝气球个数", "少了的个数", "红气球个数"],
+      "text": "文具店有蓝气球 7 个，红气球的个数比蓝气球的 5 倍少 4 个，红气球有多少个？",
+      "maskedText": "文具店有蓝气球 ■ 个，红气球的个数比蓝气球的 ▲ 倍少 ● 个，红气球有多少个？",
+      "keywords": ["比蓝气球的", "倍少", "红气球有多少个"],
+      "visual": {
+        "type": "multiple_bar",
+        "baseLabel": "蓝气球",
+        "baseValue": "7个",
+        "targetLabel": "红气球",
+        "targetValue": "?个",
+        "multiple": 5,
+        "extraLabel": "少4个",
+        "extraSign": "−",
+        "caption": "先算蓝气球的5倍（整倍个数），再减去少了的4个"
+      },
+      "steps": [
+        {
+          "stepTitle": "第 1 步：先找中间量",
+          "equation": "7 × 5 = 35",
+          "equationChoices": ["7 × 5 = 35", "7 + 5 = 12", "7 − 4 = 3"],
+          "operator": "×",
+          "mapping": [
+            { "number": 7, "label": "蓝气球个数" },
+            { "number": 5, "label": "倍数" },
+            { "number": 35, "label": "蓝气球的整倍个数" }
+          ],
+          "formula": ["蓝气球个数", "×", "倍数", "=", "蓝气球的整倍个数"],
+          "abstractFormula": "1倍数 × 倍数 = 几倍数",
+          "templateId": "multiple_find_target",
+          "distractors": ["少了的个数", "红气球个数"]
+        },
+        {
+          "stepTitle": "第 2 步：用中间量求结果",
+          "equation": "35 − 4 = 31",
+          "equationChoices": ["35 − 4 = 31", "35 + 4 = 39", "7 − 4 = 3"],
+          "operator": "−",
+          "mapping": [
+            { "number": 35, "label": "蓝气球的整倍个数" },
+            { "number": 4, "label": "少了的个数" },
+            { "number": 31, "label": "红气球个数" }
+          ],
+          "formula": ["蓝气球的整倍个数", "−", "少了的个数", "=", "红气球个数"],
+          "abstractFormula": "几倍数 − 少了的数 = 最终数量",
+          "templateId": "multiple_minus_extra",
+          "distractors": ["蓝气球个数", "倍数"]
+        }
+      ],
+      "hintText": "“比 5 倍少 4 个”说明还差 4 个才够整整 5 倍。先用 7 乘 5 算出 5 倍是多少，再减去少了的 4 个。"
+    },
+    {
+      "id": "q22",
+      "category": "multiple_compound",
+      "errorTag": "multiple_plus_minus_order",
+      "bridgeWord": "连环画的整倍本数",
+      "bridgeDistractors": ["连环画本数", "少了的本数", "科技书本数"],
+      "text": "书架上有连环画 12 本，科技书比连环画的 3 倍少 7 本，科技书有多少本？",
+      "maskedText": "书架上有连环画 ■ 本，科技书比连环画的 ▲ 倍少 ● 本，科技书有多少本？",
+      "keywords": ["比连环画的", "倍少", "科技书有多少本"],
+      "visual": {
+        "type": "multiple_bar",
+        "baseLabel": "连环画",
+        "baseValue": "12本",
+        "targetLabel": "科技书",
+        "targetValue": "?本",
+        "multiple": 3,
+        "extraLabel": "少7本",
+        "extraSign": "−",
+        "caption": "先算连环画的3倍（整倍本数），再减去少了的7本"
+      },
+      "steps": [
+        {
+          "stepTitle": "第 1 步：先找中间量",
+          "equation": "12 × 3 = 36",
+          "equationChoices": ["12 × 3 = 36", "12 + 3 = 15", "12 − 7 = 5"],
+          "operator": "×",
+          "mapping": [
+            { "number": 12, "label": "连环画本数" },
+            { "number": 3, "label": "倍数" },
+            { "number": 36, "label": "连环画的整倍本数" }
+          ],
+          "formula": ["连环画本数", "×", "倍数", "=", "连环画的整倍本数"],
+          "abstractFormula": "1倍数 × 倍数 = 几倍数",
+          "templateId": "multiple_find_target",
+          "distractors": ["少了的本数", "科技书本数"]
+        },
+        {
+          "stepTitle": "第 2 步：用中间量求结果",
+          "equation": "36 − 7 = 29",
+          "equationChoices": ["36 − 7 = 29", "36 + 7 = 43", "12 − 7 = 5"],
+          "operator": "−",
+          "mapping": [
+            { "number": 36, "label": "连环画的整倍本数" },
+            { "number": 7, "label": "少了的本数" },
+            { "number": 29, "label": "科技书本数" }
+          ],
+          "formula": ["连环画的整倍本数", "−", "少了的本数", "=", "科技书本数"],
+          "abstractFormula": "几倍数 − 少了的数 = 最终数量",
+          "templateId": "multiple_minus_extra",
+          "distractors": ["连环画本数", "倍数"]
+        }
+      ],
+      "hintText": "先求整倍数：用连环画 12 本乘 3 倍得到 36 本，再减去少了的 7 本就是科技书的本数。"
+    },
+    {
+      "id": "q23",
+      "category": "unitary",
+      "errorTag": "unitary_step_confusion",
+      "bridgeWord": "每本单价",
+      "bridgeDistractors": ["先买的本数", "要买的本数", "新买的总价"],
+      "text": "妈妈买 3 本同样的笔记本花了 18 元，照这样计算，买 7 本需要多少元？",
+      "maskedText": "妈妈买 ■ 本同样的笔记本花了 ▲ 元，照这样计算，买 ● 本需要多少元？",
+      "keywords": ["同样的", "照这样计算", "需要多少元"],
+      "visual": {
+        "type": "equal_groups",
+        "groups": 3,
+        "perGroup": "?",
+        "unit": "元",
+        "bridgeLabel": "每本单价（18÷3=6元）",
+        "step2Note": "再乘要买的 7 本 → 总价 ? 元",
+        "caption": "归一：先求1本多少钱（桥梁），再求7本多少钱"
+      },
+      "steps": [
+        {
+          "stepTitle": "第 1 步：先找中间量",
+          "equation": "18 ÷ 3 = 6",
+          "equationChoices": ["18 ÷ 3 = 6", "18 − 3 = 15", "18 × 3 = 54"],
+          "operator": "÷",
+          "mapping": [
+            { "number": 18, "label": "先花的总价" },
+            { "number": 3, "label": "先买的本数" },
+            { "number": 6, "label": "每本单价" }
+          ],
+          "formula": ["先花的总价", "÷", "先买的本数", "=", "每本单价"],
+          "abstractFormula": "总价 ÷ 数量 = 单价",
+          "templateId": "shopping_find_unit_price",
+          "distractors": ["要买的本数", "新买的总价"]
+        },
+        {
+          "stepTitle": "第 2 步：用中间量求结果",
+          "equation": "6 × 7 = 42",
+          "equationChoices": ["6 × 7 = 42", "6 + 7 = 13", "18 + 7 = 25"],
+          "operator": "×",
+          "mapping": [
+            { "number": 6, "label": "每本单价" },
+            { "number": 7, "label": "要买的本数" },
+            { "number": 42, "label": "新买的总价" }
+          ],
+          "formula": ["每本单价", "×", "要买的本数", "=", "新买的总价"],
+          "abstractFormula": "单价 × 数量 = 总价",
+          "templateId": "shopping_find_total",
+          "distractors": ["先买的本数", "先花的总价"]
+        }
+      ],
+      "hintText": "看到“照这样计算”，说明每本价格不变！先用 18 元除以 3 本算出每本单价，再用每本单价乘 7 本。"
+    },
+    {
+      "id": "q24",
+      "category": "unitary",
+      "errorTag": "unitary_step_confusion",
+      "bridgeWord": "每天看的页数",
+      "bridgeDistractors": ["先看的天数", "要看的天数", "一共看的页数"],
+      "text": "乐乐 4 天看了 32 页故事书，照这样的速度，他 6 天能看多少页？",
+      "maskedText": "乐乐 ■ 天看了 ▲ 页故事书，照这样的速度，他 ● 天能看多少页？",
+      "keywords": ["看了", "照这样的速度", "能看多少页"],
+      "visual": {
+        "type": "equal_groups",
+        "groups": 4,
+        "perGroup": "?",
+        "unit": "页",
+        "bridgeLabel": "每天看的页数（32÷4=8页）",
+        "step2Note": "再乘要看的 6 天 → 一共 ? 页",
+        "caption": "归一：先求每天看几页（桥梁），再求6天看几页"
+      },
+      "steps": [
+        {
+          "stepTitle": "第 1 步：先找中间量",
+          "equation": "32 ÷ 4 = 8",
+          "equationChoices": ["32 ÷ 4 = 8", "32 − 4 = 28", "32 × 4 = 128"],
+          "operator": "÷",
+          "mapping": [
+            { "number": 32, "label": "先看的页数" },
+            { "number": 4, "label": "先看的天数" },
+            { "number": 8, "label": "每天看的页数" }
+          ],
+          "formula": ["先看的页数", "÷", "先看的天数", "=", "每天看的页数"],
+          "abstractFormula": "总数 ÷ 份数 = 每份数",
+          "templateId": "groups_find_per",
+          "distractors": ["要看的天数", "一共看的页数"]
+        },
+        {
+          "stepTitle": "第 2 步：用中间量求结果",
+          "equation": "8 × 6 = 48",
+          "equationChoices": ["8 × 6 = 48", "8 + 6 = 14", "32 + 6 = 38"],
+          "operator": "×",
+          "mapping": [
+            { "number": 8, "label": "每天看的页数" },
+            { "number": 6, "label": "要看的天数" },
+            { "number": 48, "label": "一共看的页数" }
+          ],
+          "formula": ["每天看的页数", "×", "要看的天数", "=", "一共看的页数"],
+          "abstractFormula": "每份数 × 份数 = 总数",
+          "templateId": "groups_find_total",
+          "distractors": ["先看的天数", "先看的页数"]
+        }
+      ],
+      "hintText": "先求出乐乐 1 天看多少页（32 除以 4），再用每天看的页数乘 6 天。"
+    },
+    {
+      "id": "q25",
+      "category": "unitary",
+      "errorTag": "unitary_step_confusion",
+      "bridgeWord": "每分钟折的只数",
+      "bridgeDistractors": ["先折的分钟数", "要折的分钟数", "一共折的只数"],
+      "text": "手工课上，小芳 2 分钟折了 10 只纸鹤，照这样计算，她 9 分钟能折多少只纸鹤？",
+      "maskedText": "手工课上，小芳 ■ 分钟折了 ▲ 只纸鹤，照这样计算，她 ● 分钟能折多少只纸鹤？",
+      "keywords": ["折了", "照这样计算", "能折多少只"],
+      "visual": {
+        "type": "equal_groups",
+        "groups": 2,
+        "perGroup": "?",
+        "unit": "只",
+        "bridgeLabel": "每分钟折的只数（10÷2=5只）",
+        "step2Note": "再乘 9 分钟 → 一共 ? 只",
+        "caption": "归一：先求1分钟折几只（桥梁），再求9分钟折几只"
+      },
+      "steps": [
+        {
+          "stepTitle": "第 1 步：先找中间量",
+          "equation": "10 ÷ 2 = 5",
+          "equationChoices": ["10 ÷ 2 = 5", "10 − 2 = 8", "10 × 2 = 20"],
+          "operator": "÷",
+          "mapping": [
+            { "number": 10, "label": "先折的只数" },
+            { "number": 2, "label": "先折的分钟数" },
+            { "number": 5, "label": "每分钟折的只数" }
+          ],
+          "formula": ["先折的只数", "÷", "先折的分钟数", "=", "每分钟折的只数"],
+          "abstractFormula": "总数 ÷ 份数 = 每份数",
+          "templateId": "groups_find_per",
+          "distractors": ["要折的分钟数", "一共折的只数"]
+        },
+        {
+          "stepTitle": "第 2 步：用中间量求结果",
+          "equation": "5 × 9 = 45",
+          "equationChoices": ["5 × 9 = 45", "5 + 9 = 14", "10 + 9 = 19"],
+          "operator": "×",
+          "mapping": [
+            { "number": 5, "label": "每分钟折的只数" },
+            { "number": 9, "label": "要折的分钟数" },
+            { "number": 45, "label": "一共折的只数" }
+          ],
+          "formula": ["每分钟折的只数", "×", "要折的分钟数", "=", "一共折的只数"],
+          "abstractFormula": "每份数 × 份数 = 总数",
+          "templateId": "groups_find_total",
+          "distractors": ["先折的分钟数", "先折的只数"]
+        }
+      ],
+      "hintText": "先求 1 份：用 10 只除以 2 分钟算出每分钟折几只，再乘 9 分钟就知道一共能折多少只啦。"
+    },
+    {
+      "id": "q26",
+      "category": "unitary",
+      "errorTag": "unitary_step_confusion",
+      "bridgeWord": "每小时运的吨数",
+      "bridgeDistractors": ["先运的小时数", "要运的小时数", "一共运的吨数"],
+      "text": "一辆货车 3 小时运了 27 吨水果，照这样计算，这辆货车 5 小时能运多少吨水果？",
+      "maskedText": "一辆货车 ■ 小时运了 ▲ 吨水果，照这样计算，这辆货车 ● 小时能运多少吨水果？",
+      "keywords": ["运了", "照这样计算", "能运多少吨"],
+      "visual": {
+        "type": "equal_groups",
+        "groups": 3,
+        "perGroup": "?",
+        "unit": "吨",
+        "bridgeLabel": "每小时运的吨数（27÷3=9吨）",
+        "step2Note": "再乘 5 小时 → 一共 ? 吨",
+        "caption": "归一：先求每小时运几吨（桥梁），再求5小时运几吨"
+      },
+      "steps": [
+        {
+          "stepTitle": "第 1 步：先找中间量",
+          "equation": "27 ÷ 3 = 9",
+          "equationChoices": ["27 ÷ 3 = 9", "27 − 3 = 24", "27 × 3 = 81"],
+          "operator": "÷",
+          "mapping": [
+            { "number": 27, "label": "先运的吨数" },
+            { "number": 3, "label": "先运的小时数" },
+            { "number": 9, "label": "每小时运的吨数" }
+          ],
+          "formula": ["先运的吨数", "÷", "先运的小时数", "=", "每小时运的吨数"],
+          "abstractFormula": "总数 ÷ 份数 = 每份数",
+          "templateId": "groups_find_per",
+          "distractors": ["要运的小时数", "一共运的吨数"]
+        },
+        {
+          "stepTitle": "第 2 步：用中间量求结果",
+          "equation": "9 × 5 = 45",
+          "equationChoices": ["9 × 5 = 45", "9 + 5 = 14", "27 + 5 = 32"],
+          "operator": "×",
+          "mapping": [
+            { "number": 9, "label": "每小时运的吨数" },
+            { "number": 5, "label": "要运的小时数" },
+            { "number": 45, "label": "一共运的吨数" }
+          ],
+          "formula": ["每小时运的吨数", "×", "要运的小时数", "=", "一共运的吨数"],
+          "abstractFormula": "每份数 × 份数 = 总数",
+          "templateId": "groups_find_total",
+          "distractors": ["先运的小时数", "先运的吨数"]
+        }
+      ],
+      "hintText": "先用 27 吨除以 3 小时求每小时运多少吨（1份），再乘 5 小时得到总吨数。"
+    },
+    {
+      "id": "q27",
+      "category": "total_regroup",
+      "errorTag": "total_regroup_confusion",
+      "bridgeWord": "妈妈带的总钱数",
+      "bridgeDistractors": ["笔记本单价", "文具盒单价", "文具盒数量"],
+      "text": "妈妈带的钱买 6 元一本的笔记本，正好可以买 4 本。如果改买 8 元一个的文具盒，可以买几个？",
+      "maskedText": "妈妈带的钱买 ■ 元一本的笔记本，正好可以买 ▲ 本。如果改买 ● 元一个的文具盒，可以买几个？",
+      "keywords": ["正好可以买", "如果改买", "可以买几个"],
+      "visual": {
+        "type": "equal_groups",
+        "groups": 4,
+        "perGroup": 6,
+        "unit": "元",
+        "bridgeLabel": "妈妈带的总钱数（24元）",
+        "step2Note": "总钱数不变，除以 8 元 → 可买 ? 个",
+        "caption": "归总：先求总钱数（桥梁），再按8元一个重新分"
+      },
+      "steps": [
+        {
+          "stepTitle": "第 1 步：先找中间量",
+          "equation": "6 × 4 = 24",
+          "equationChoices": ["6 × 4 = 24", "6 + 4 = 10", "8 − 6 = 2"],
+          "operator": "×",
+          "mapping": [
+            { "number": 6, "label": "笔记本单价" },
+            { "number": 4, "label": "笔记本数量" },
+            { "number": 24, "label": "妈妈带的总钱数" }
+          ],
+          "formula": ["笔记本单价", "×", "笔记本数量", "=", "妈妈带的总钱数"],
+          "abstractFormula": "单价 × 数量 = 总价",
+          "templateId": "shopping_find_total",
+          "distractors": ["文具盒单价", "文具盒数量"]
+        },
+        {
+          "stepTitle": "第 2 步：用中间量求结果",
+          "equation": "24 ÷ 8 = 3",
+          "equationChoices": ["24 ÷ 8 = 3", "24 − 8 = 16", "24 + 8 = 32"],
+          "operator": "÷",
+          "mapping": [
+            { "number": 24, "label": "妈妈带的总钱数" },
+            { "number": 8, "label": "文具盒单价" },
+            { "number": 3, "label": "文具盒数量" }
+          ],
+          "formula": ["妈妈带的总钱数", "÷", "文具盒单价", "=", "文具盒数量"],
+          "abstractFormula": "总价 ÷ 单价 = 数量",
+          "templateId": "shopping_find_count",
+          "distractors": ["笔记本单价", "笔记本数量"]
+        }
+      ],
+      "hintText": "不管买笔记本还是买文具盒，妈妈带的总钱数不变！先算 6 元乘 4 本求出总钱数，再除以文具盒单价 8 元。"
+    },
+    {
+      "id": "q28",
+      "category": "total_regroup",
+      "errorTag": "total_regroup_confusion",
+      "bridgeWord": "做操总人数",
+      "bridgeDistractors": ["原来每行人数", "新的行数", "新的每行人数"],
+      "text": "同学们做早操，每行站 8 人，正好站了 3 行。如果改成站 4 行，平均每行站几人？",
+      "maskedText": "同学们做早操，每行站 ■ 人，正好站了 ▲ 行。如果改成站 ● 行，平均每行站几人？",
+      "keywords": ["正好站了", "如果改成", "平均每行站几人"],
+      "visual": {
+        "type": "equal_groups",
+        "groups": 3,
+        "perGroup": 8,
+        "unit": "人",
+        "bridgeLabel": "做操总人数（24人）",
+        "step2Note": "总人数不变，站成 4 行 → 每行 ? 人",
+        "caption": "归总：先求总人数（桥梁），再平均分成4行"
+      },
+      "steps": [
+        {
+          "stepTitle": "第 1 步：先找中间量",
+          "equation": "8 × 3 = 24",
+          "equationChoices": ["8 × 3 = 24", "8 + 3 = 11", "8 ÷ 4 = 2"],
+          "operator": "×",
+          "mapping": [
+            { "number": 8, "label": "原来每行人数" },
+            { "number": 3, "label": "原来行数" },
+            { "number": 24, "label": "做操总人数" }
+          ],
+          "formula": ["原来每行人数", "×", "原来行数", "=", "做操总人数"],
+          "abstractFormula": "每份数 × 份数 = 总数",
+          "templateId": "groups_find_total",
+          "distractors": ["新的行数", "新的每行人数"]
+        },
+        {
+          "stepTitle": "第 2 步：用中间量求结果",
+          "equation": "24 ÷ 4 = 6",
+          "equationChoices": ["24 ÷ 4 = 6", "24 − 4 = 20", "24 × 4 = 96"],
+          "operator": "÷",
+          "mapping": [
+            { "number": 24, "label": "做操总人数" },
+            { "number": 4, "label": "新的行数" },
+            { "number": 6, "label": "新的每行人数" }
+          ],
+          "formula": ["做操总人数", "÷", "新的行数", "=", "新的每行人数"],
+          "abstractFormula": "总数 ÷ 份数 = 每份数",
+          "templateId": "groups_find_per",
+          "distractors": ["原来每行人数", "原来行数"]
+        }
+      ],
+      "hintText": "站队方式变了，但做操总人数没变！先算 8 人乘 3 行求出总人数，再除以 4 行。"
+    },
+    {
+      "id": "q29",
+      "category": "total_regroup",
+      "errorTag": "total_regroup_confusion",
+      "bridgeWord": "故事书总页数",
+      "bridgeDistractors": ["原来每天页数", "新的天数", "新的每天页数"],
+      "text": "一本故事书，小宇每天看 8 页，5 天正好可以看完。如果他想 4 天看完，平均每天要看多少页？",
+      "maskedText": "一本故事书，小宇每天看 ■ 页，▲ 天正好可以看完。如果他想 ● 天看完，平均每天要看多少页？",
+      "keywords": ["正好可以看完", "如果他想", "平均每天要看多少页"],
+      "visual": {
+        "type": "equal_groups",
+        "groups": 5,
+        "perGroup": 8,
+        "unit": "页",
+        "bridgeLabel": "故事书总页数（40页）",
+        "step2Note": "总页数不变，4天看完 → 每天 ? 页",
+        "caption": "归总：先求总页数（桥梁），再平均分给4天"
+      },
+      "steps": [
+        {
+          "stepTitle": "第 1 步：先找中间量",
+          "equation": "8 × 5 = 40",
+          "equationChoices": ["8 × 5 = 40", "8 + 5 = 13", "8 − 4 = 4"],
+          "operator": "×",
+          "mapping": [
+            { "number": 8, "label": "原来每天页数" },
+            { "number": 5, "label": "原来天数" },
+            { "number": 40, "label": "故事书总页数" }
+          ],
+          "formula": ["原来每天页数", "×", "原来天数", "=", "故事书总页数"],
+          "abstractFormula": "每份数 × 份数 = 总数",
+          "templateId": "groups_find_total",
+          "distractors": ["新的天数", "新的每天页数"]
+        },
+        {
+          "stepTitle": "第 2 步：用中间量求结果",
+          "equation": "40 ÷ 4 = 10",
+          "equationChoices": ["40 ÷ 4 = 10", "40 − 4 = 36", "40 + 4 = 44"],
+          "operator": "÷",
+          "mapping": [
+            { "number": 40, "label": "故事书总页数" },
+            { "number": 4, "label": "新的天数" },
+            { "number": 10, "label": "新的每天页数" }
+          ],
+          "formula": ["故事书总页数", "÷", "新的天数", "=", "新的每天页数"],
+          "abstractFormula": "总数 ÷ 份数 = 每份数",
+          "templateId": "groups_find_per",
+          "distractors": ["原来每天页数", "原来天数"]
+        }
+      ],
+      "hintText": "先求这本故事书一共有多少页（8 乘 5 等于 40 页），再用总页数除以 4 天。"
+    },
+    {
+      "id": "q30",
+      "category": "total_regroup",
+      "errorTag": "total_regroup_confusion",
+      "bridgeWord": "橙子总重量",
+      "bridgeDistractors": ["原来每箱重量", "新的每箱重量", "新的箱数"],
+      "text": "果农采摘了一批橙子，每箱装 6 千克，正好装满 5 箱。如果改成每箱装 10 千克，可以装满几箱？",
+      "maskedText": "果农采摘了一批橙子，每箱装 ■ 千克，正好装满 ▲ 箱。如果改成每箱装 ● 千克，可以装满几箱？",
+      "keywords": ["正好装满", "如果改成", "可以装满几箱"],
+      "visual": {
+        "type": "equal_groups",
+        "groups": 5,
+        "perGroup": 6,
+        "unit": "千克",
+        "bridgeLabel": "橙子总重量（30千克）",
+        "step2Note": "总重量不变，每箱10千克 → 装 ? 箱",
+        "caption": "归总：先求总重量（桥梁），再按每箱10千克分"
+      },
+      "steps": [
+        {
+          "stepTitle": "第 1 步：先找中间量",
+          "equation": "6 × 5 = 30",
+          "equationChoices": ["6 × 5 = 30", "6 + 5 = 11", "10 − 6 = 4"],
+          "operator": "×",
+          "mapping": [
+            { "number": 6, "label": "原来每箱重量" },
+            { "number": 5, "label": "原来箱数" },
+            { "number": 30, "label": "橙子总重量" }
+          ],
+          "formula": ["原来每箱重量", "×", "原来箱数", "=", "橙子总重量"],
+          "abstractFormula": "每份数 × 份数 = 总数",
+          "templateId": "groups_find_total",
+          "distractors": ["新的每箱重量", "新的箱数"]
+        },
+        {
+          "stepTitle": "第 2 步：用中间量求结果",
+          "equation": "30 ÷ 10 = 3",
+          "equationChoices": ["30 ÷ 10 = 3", "30 − 10 = 20", "30 + 10 = 40"],
+          "operator": "÷",
+          "mapping": [
+            { "number": 30, "label": "橙子总重量" },
+            { "number": 10, "label": "新的每箱重量" },
+            { "number": 3, "label": "新的箱数" }
+          ],
+          "formula": ["橙子总重量", "÷", "新的每箱重量", "=", "新的箱数"],
+          "abstractFormula": "总数 ÷ 每份数 = 份数",
+          "templateId": "groups_find_count",
+          "distractors": ["原来每箱重量", "原来箱数"]
+        }
+      ],
+      "hintText": "先求这批橙子总重量（6 乘 5 等于 30 千克），再用总重量除以新的每箱 10 千克。"
     }
   ]
 }

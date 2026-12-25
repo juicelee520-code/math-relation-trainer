@@ -51,12 +51,19 @@ const OP_DISTRACTORS = {
 const TEMPLATE_BANK = [
   '几倍数 ÷ 倍数 = 1倍数',
   '1倍数 × 倍数 = 几倍数',
+  '几倍数 + 多出的数 = 最终数量',
+  '几倍数 − 少了的数 = 最终数量',
   '较大数 − 相差数 = 较小数',
   '较小数 + 相差数 = 较大数',
   '每份数 × 份数 = 总数',
   '总数 ÷ 份数 = 每份数',
   '总数 ÷ 每份数 = 份数',
   '单价 × 数量 = 总价',
+  '总价 ÷ 数量 = 单价',
+  '总价 ÷ 单价 = 数量',
+  '速度 × 时间 = 路程',
+  '路程 ÷ 时间 = 速度',
+  '路程 ÷ 速度 = 时间',
   '付出的钱 − 花掉的总价 = 找回的钱',
   '部分数 + 另一部分数 = 总数'
 ];
@@ -65,7 +72,12 @@ const TRAP_TEMPLATE_MAP = {
   see_multiple_always_multiply: ['1倍数 × 倍数 = 几倍数', '较大数 − 相差数 = 较小数'],
   multiple_direction_mix: ['几倍数 ÷ 倍数 = 1倍数', '较小数 + 相差数 = 较大数'],
   see_more_always_add: ['较小数 + 相差数 = 较大数', '1倍数 × 倍数 = 几倍数'],
-  see_less_always_subtract: ['较大数 − 相差数 = 较小数', '总数 ÷ 份数 = 每份数']
+  see_less_always_subtract: ['较大数 − 相差数 = 较小数', '总数 ÷ 份数 = 每份数'],
+  shopping_relation_mix: ['单价 × 数量 = 总价', '总价 ÷ 数量 = 单价'],
+  motion_relation_mix: ['速度 × 时间 = 路程', '路程 ÷ 时间 = 速度'],
+  multiple_plus_minus_order: ['几倍数 − 少了的数 = 最终数量', '几倍数 + 多出的数 = 最终数量'],
+  unitary_step_confusion: ['每份数 × 份数 = 总数', '总数 ÷ 份数 = 每份数'],
+  total_regroup_confusion: ['总数 ÷ 份数 = 每份数', '每份数 × 份数 = 总数']
 };
 
 const COMMUTATIVE_OPS = new Set(['+', '×']);
@@ -349,7 +361,7 @@ async function loadQuestions() {
 }
 
 function pickModeForQuestion(question, fallbackMode) {
-  if (question.category === 'two_step' && question.steps.length >= 2) {
+  if (question.steps.length >= 2) {
     return 'bridge';
   }
   return fallbackMode;
@@ -463,13 +475,22 @@ function buildDailyQueue() {
     return a.id.localeCompare(b.id);
   });
 
-  // Try to include at least 1 multiple, 1 compare, and 1 two_step among the remaining 4 slots
-  const desiredCategories = ['multiple', 'compare', 'two_step'];
+  // Try to sample diversely across all 8 categories among the remaining 4 slots
+  const desiredCategories = [
+    'multiple',
+    'compare',
+    'shopping',
+    'motion',
+    'two_step',
+    'multiple_compound',
+    'unitary',
+    'total_regroup'
+  ];
   const pickedRest = [];
 
   for (const cat of desiredCategories) {
     if (pickedRest.length >= ROUND_SIZE - 1) break;
-    if (firstQ.category === cat && cat === 'two_step') continue;
+    if (firstQ.category === cat) continue;
     const match = remaining.find((q) => q.category === cat && !usedIds.has(q.id));
     if (match) {
       pickedRest.push(match);
@@ -515,7 +536,7 @@ function buildSessionQueue(mode, levelId, targetErrorTag = '') {
   const defaultOrderRank = new Map(defaultIds.map((id, idx) => [id, idx]));
 
   const pool = levelId === 4
-    ? all.filter((q) => q.category === 'two_step' && q.steps.length >= 2)
+    ? all.filter((q) => q.steps.length >= 2)
     : [...all];
 
   const candidateList = pool.length > 0 ? pool : [...all];
@@ -955,7 +976,7 @@ function buildTemplateChoices(question, step) {
     if (chosen.length >= 2) break;
   }
 
-  if (question.category === 'two_step' && chosen.length < 2) {
+  if (question.steps.length >= 2 && chosen.length < 2) {
     const contrast = step.operator === '×'
       ? '总数 ÷ 份数 = 每份数'
       : step.operator === '÷'
@@ -1765,7 +1786,8 @@ function updateStepBadge() {
   }
 
   if (session.activePlayMode !== 'bridge' && q.steps.length > 1 && step) {
-    els['step-badge'].textContent = step.stepTitle;
+    const safeTitle = step.stepTitle.replace(/[（(][^）)]*[）)]/g, '').trim();
+    els['step-badge'].textContent = safeTitle || `第 ${session.currentStepIndex + 1} 步`;
     els['step-badge'].hidden = false;
     return;
   }
@@ -2072,6 +2094,21 @@ function getOperatorWrongMessage(errorTag, selectedOp) {
   }
   if (errorTag === 'two_step_missing_bridge') {
     return '先想清楚这一步要求的是“中间桥梁量”还是最终结果，再核对符号和关系式！';
+  }
+  if (errorTag === 'shopping_relation_mix') {
+    return '购物题先分清“单价、数量、总价”：求总价用乘法，求单价或数量用除法！';
+  }
+  if (errorTag === 'motion_relation_mix') {
+    return '行程题先分清“速度、时间、路程”：求路程用乘法，求速度或时间用除法！';
+  }
+  if (errorTag === 'multiple_plus_minus_order') {
+    return '几倍多几/少几要按顺序想：先乘出整倍份数，再加减多出或少了的零头！';
+  }
+  if (errorTag === 'unitary_step_confusion') {
+    return '归一问题先想“1份是多少”（用除法），再乘需要求的份数！';
+  }
+  if (errorTag === 'total_regroup_confusion') {
+    return '归总问题先想“总数/总钱数是多少”（用乘法），再按新标准用除法重新分！';
   }
   return '运算符号或词块位置不太对哦，红色框再检查一下，或点“提示”看草图！';
 }

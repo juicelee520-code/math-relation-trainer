@@ -111,9 +111,15 @@ function renderMultipleBar(spec = {}, options = {}) {
   const baseValue = baseIsUnknown ? baseValueRaw : maybeMask(baseValueRaw, masked);
   const targetValue = targetIsUnknown ? targetValueRaw : maybeMask(targetValueRaw, masked);
 
+  const extraLabelRaw = typeof spec.extraLabel === 'string' ? spec.extraLabel.trim() : '';
+  const hasExtra = Boolean(extraLabelRaw);
+  const extraLabel = hasExtra ? maybeMask(extraLabelRaw, masked) : '';
+  const extraW = hasExtra ? 56 : 0;
+  const extraGap = hasExtra ? 6 : 0;
+
   const labelRightX = 68;
   const barStartX = 78;
-  const maxBarWidth = 318;
+  const maxBarWidth = 318 - extraW - extraGap;
   const gap = 4;
   const unitW = Math.floor((maxBarWidth - (multiple - 1) * gap) / multiple);
   const totalTargetW = multiple * unitW + (multiple - 1) * gap;
@@ -194,7 +200,30 @@ function renderMultipleBar(spec = {}, options = {}) {
     });
   }
 
-  // Bottom brace for target bar
+  // Optional extra segment (+多几 / −少几)
+  if (hasExtra) {
+    const extraX = barStartX + totalTargetW + extraGap;
+    svg.appendChild(
+      createSvgElement('rect', {
+        x: extraX,
+        y: 64,
+        width: extraW,
+        height: 32,
+        rx: 8,
+        fill: PALETTE.coralSoft,
+        stroke: PALETTE.coral,
+        'stroke-width': 2,
+        'stroke-dasharray': '5 3'
+      })
+    );
+    addText(svg, extraX + extraW / 2, 80, extraLabel, {
+      'font-size': 11.5,
+      'font-weight': 800,
+      fill: PALETTE.coral
+    });
+  }
+
+  // Bottom brace for integer multiple portion
   const braceRight = barStartX + totalTargetW;
   svg.appendChild(
     createSvgElement('path', {
@@ -207,9 +236,9 @@ function renderMultipleBar(spec = {}, options = {}) {
     })
   );
 
-  const braceLabel = masked
-    ? `共 ▲ 份 · ${targetValue}`
-    : `共 ${multiple} 份 · ${targetValue}`;
+  const braceLabel = hasExtra
+    ? (masked ? `整 ▲ 份 · 再${spec.extraSign === '−' ? '减' : '加'}零头` : `整 ${multiple} 份 · 再${spec.extraSign === '−' ? '减去' : '加上'}${extraLabel}`)
+    : (masked ? `共 ▲ 份 · ${targetValue}` : `共 ${multiple} 份 · ${targetValue}`);
   addText(svg, barStartX + totalTargetW / 2, 118, braceLabel, {
     'font-size': 11.5,
     'font-weight': 800,
@@ -217,7 +246,7 @@ function renderMultipleBar(spec = {}, options = {}) {
   });
 
   const caption = masked
-    ? (targetIsUnknown ? '已知1份求几份（先想用乘还是除）' : '已知几份求1份（先想用乘还是除）')
+    ? (hasExtra ? '先求整倍份数（中间量），再加减多出或少了的数' : (targetIsUnknown ? '已知1份求几份（先想用乘还是除）' : '已知几份求1份（先想用乘还是除）'))
     : (spec.caption || (targetIsUnknown ? '已知1份求几份用乘法' : '已知几份求1份用除法'));
 
   addText(svg, 210, 134, caption, {
@@ -359,17 +388,28 @@ function renderEqualGroups(spec = {}, options = {}) {
   const masked = Boolean(options.masked);
   const svg = createCanvasSvg('每份数与份数示意图');
   const groups = Math.max(2, Math.min(8, Number(spec.groups) || 4));
-  const perGroup = Number(spec.perGroup) || 6;
+  const groupsUnknown = Boolean(spec.groupsUnknown);
+  const perGroupUnknown = String(spec.perGroup ?? '').includes('?');
+  const perGroupNum = Number(spec.perGroup) || 6;
   const unit = spec.unit || '个';
-  const boxText = masked ? `▲${unit}` : `${perGroup}${unit}`;
-  const bridgeRaw = spec.bridgeLabel || `${spec.itemLabel || `每份${perGroup}${unit}`} × ${groups} 份`;
-  const bridgeLabel = maybeMask(bridgeRaw, masked);
+  const boxText = perGroupUnknown
+    ? `?${unit}`
+    : (masked ? `▲${unit}` : `${perGroupNum}${unit}`);
+
+  const hasBridge = Boolean(spec.bridgeLabel);
+  const bracketRaw = hasBridge
+    ? spec.bridgeLabel
+    : (spec.totalLabel || `${spec.itemLabel || `每份${perGroupNum}${unit}`} × ${groups} 份`);
+  const bracketText = hasBridge
+    ? `桥梁：${maybeMask(bracketRaw, masked)}`
+    : maybeMask(bracketRaw, masked);
+
   const bottomNote = masked
     ? (spec.step2Note ? '先算出中间桥梁量，再算第二步' : '先找每份数、份数和总数')
-    : (spec.step2Note || spec.caption || spec.totalLabel || `${groups} 份一共多少${unit}？`);
+    : (spec.step2Note || spec.caption || (hasBridge ? `${groups} 份一共多少${unit}？` : '先理清每份、份数与总数关系'));
 
-  const displayCount = Math.min(groups, 5);
-  const showEllipsis = groups > 5;
+  const displayCount = groupsUnknown ? 4 : Math.min(groups, 5);
+  const showEllipsis = groupsUnknown || groups > 5;
   const slotWidth = showEllipsis ? 58 : Math.min(76, Math.floor(340 / displayCount) - 8);
   const gap = 10;
   const totalItemsWidth =
@@ -377,8 +417,12 @@ function renderEqualGroups(spec = {}, options = {}) {
   const startX = (420 - totalItemsWidth) / 2;
 
   for (let i = 0; i < displayCount; i += 1) {
-    const isAfterEllipsis = showEllipsis && i === displayCount - 1;
+    const isLast = i === displayCount - 1;
+    const isAfterEllipsis = showEllipsis && isLast;
     const x = startX + i * (slotWidth + gap) + (isAfterEllipsis ? 36 : 0);
+    const isDashedAmber = perGroupUnknown || (groupsUnknown && isLast);
+    const labelText = groupsUnknown && isLast ? '?份' : boxText;
+
     svg.appendChild(
       createSvgElement('rect', {
         x,
@@ -386,15 +430,16 @@ function renderEqualGroups(spec = {}, options = {}) {
         width: slotWidth,
         height: 46,
         rx: 10,
-        fill: PALETTE.tealSoft,
-        stroke: PALETTE.teal,
-        'stroke-width': 2
+        fill: isDashedAmber ? PALETTE.amberSoft : PALETTE.tealSoft,
+        stroke: isDashedAmber ? PALETTE.amber : PALETTE.teal,
+        'stroke-width': 2,
+        'stroke-dasharray': isDashedAmber ? '5 3' : null
       })
     );
-    addText(svg, x + slotWidth / 2, 45, boxText, {
+    addText(svg, x + slotWidth / 2, 45, labelText, {
       'font-weight': 800,
-      fill: PALETTE.teal,
-      'font-size': 14
+      fill: isDashedAmber ? PALETTE.amberText : PALETTE.teal,
+      'font-size': 13.5
     });
 
     if (showEllipsis && i === displayCount - 2) {
@@ -421,8 +466,8 @@ function renderEqualGroups(spec = {}, options = {}) {
     })
   );
 
-  // Highlight pill for bridge label
-  addText(svg, 210, 102, `桥梁：${bridgeLabel}`, {
+  // Highlight label under bracket
+  addText(svg, 210, 102, bracketText, {
     'font-size': 12.5,
     'font-weight': 800,
     fill: PALETTE.amberText
