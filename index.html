@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="面向小学三年级孩子的数量关系式训练器，支持穿衣服、遮数字、拼积木、找桥梁四关触控练习与中文语音读题。" />
+  <meta name="theme-color" content="#FBF9F4" />
+  <title>数量关系小练兵</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='7' fill='%23FBF9F4'/%3E%3Crect x='3' y='5' width='9' height='8' rx='3' fill='%231F6E8C'/%3E%3Crect x='16' y='5' width='9' height='8' rx='3' fill='%23D98A00'/%3E%3Crect x='7' y='16' width='14' height='7' rx='3' fill='%232E7D5B'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 首页视图 -->
+    <section id="view-home" class="view view-home" aria-label="首页">
+      <header class="top-bar">
+        <div class="brand-group">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+              <rect x="3" y="5" width="9" height="8" rx="3" fill="#1F6E8C" />
+              <rect x="16" y="5" width="9" height="8" rx="3" fill="#D98A00" />
+              <rect x="7" y="16" width="14" height="7" rx="3" fill="#2E7D5B" />
+            </svg>
+          </span>
+          <h1 class="app-title">数量关系小练兵</h1>
+        </div>
+
+        <div class="top-bar-actions">
+          <div class="metric-pill metric-stars" aria-label="总星星数">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M12 2.5l2.85 5.77 6.37.93-4.61 4.49 1.09 6.35L12 17.04l-5.7 3 1.09-6.35L2.78 9.2l6.37-.93L12 2.5z"
+              />
+            </svg>
+            <span id="home-stars-count">0</span>
+          </div>
+
+          <div id="home-streak-badge" class="metric-pill metric-streak" aria-label="连胜天数" hidden>
+            <span id="home-streak-count">0</span><span>天</span>
+          </div>
+
+          <button type="button" id="btn-open-parent" class="parent-btn" aria-haspopup="dialog" aria-controls="modal-parent">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M5 20a7 7 0 0 1 14 0" />
+            </svg>
+            <span>家长</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="home-main">
+        <p class="home-subtitle">选一个关卡，把题目里的数量关系摆出来</p>
+
+        <div id="level-grid" class="level-grid" role="group" aria-label="四个训练关卡">
+          <button type="button" id="btn-level-1" class="level-card level-card-1" data-level="1">
+            <span class="level-badge">第 1 关</span>
+            <span class="level-icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 6l6 4 6-4 5 5-4 4v14H11V15l-4-4 5-5z" />
+              </svg>
+            </span>
+            <span class="level-title">穿衣服</span>
+            <span class="level-desc">看算式反推</span>
+          </button>
+
+          <button type="button" id="btn-level-2" class="level-card level-card-2" data-level="2">
+            <span class="level-badge">第 2 关</span>
+            <span class="level-icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="10" width="24" height="16" rx="5" />
+                <circle cx="13" cy="18" r="2.2" fill="currentColor" stroke="none" />
+                <rect x="20" y="15.5" width="5" height="5" rx="1" fill="currentColor" stroke="none" />
+              </svg>
+            </span>
+            <span class="level-title">遮数字</span>
+            <span class="level-desc">脱敏防猜题</span>
+          </button>
+
+          <button type="button" id="btn-level-3" class="level-card level-card-3" data-level="3">
+            <span class="level-badge">第 3 关</span>
+            <span class="level-icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="19" width="12" height="11" rx="2.5" />
+                <rect x="19" y="19" width="12" height="11" rx="2.5" />
+                <rect x="12" y="7" width="12" height="10" rx="2.5" />
+              </svg>
+            </span>
+            <span class="level-title">拼积木</span>
+            <span class="level-desc">正向拼关系</span>
+          </button>
+
+          <button type="button" id="btn-level-4" class="level-card level-card-4" data-level="4">
+            <span class="level-badge">第 4 关</span>
+            <span class="level-icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 25h28" />
+                <path d="M6 25c2-10 8-13 12-13s10 3 12 13" />
+                <path d="M12 18v7M24 18v7" />
+              </svg>
+            </span>
+            <span class="level-title">找桥梁</span>
+            <span class="level-desc">两步应用题</span>
+          </button>
+        </div>
+      </main>
+
+      <footer class="home-footer">
+        <button type="button" id="btn-daily-practice" class="cta-daily-btn">
+          <span>开始今日 5 分钟练习（5题）</span>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </button>
+      </footer>
+    </section>
+
+    <!-- 练习页占位框架 -->
+    <section id="view-practice" class="view view-practice" aria-label="练习页" hidden>
+      <header class="practice-bar">
+        <button type="button" id="btn-back-home" class="icon-text-btn" aria-label="返回首页">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+          <span>首页</span>
+        </button>
+
+        <div class="practice-bar-center">
+          <h2 id="practice-level-title" class="practice-level-title">第 1 关 · 穿衣服</h2>
+          <div id="practice-progress-dots" class="progress-dots" role="status" aria-label="当前练习进度：第 1 题，共 5 题">
+            <span class="progress-dot is-current" aria-hidden="true"></span>
+            <span class="progress-dot" aria-hidden="true"></span>
+            <span class="progress-dot" aria-hidden="true"></span>
+            <span class="progress-dot" aria-hidden="true"></span>
+            <span class="progress-dot" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="metric-pill metric-stars" aria-label="总星星数">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M12 2.5l2.85 5.77 6.37.93-4.61 4.49 1.09 6.35L12 17.04l-5.7 3 1.09-6.35L2.78 9.2l6.37-.93L12 2.5z"
+            />
+          </svg>
+          <span id="practice-stars-count">0</span>
+        </div>
+      </header>
+
+      <main class="practice-body">
+        <div id="data-status-banner" class="status-banner" role="alert" hidden></div>
+
+        <!-- 题干区 -->
+        <section id="practice-stem-card" class="panel-card stem-card" aria-label="题目">
+          <div class="stem-content">
+            <p id="question-stem" class="question-stem">正在读取题目…</p>
+            <button type="button" id="btn-peek-original" class="peek-btn" hidden>偷看原题 2 秒</button>
+          </div>
+          <button type="button" id="btn-speak" class="speak-btn" aria-pressed="false" aria-label="朗读题目">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 5L6 9H3v6h3l5 4V5z" />
+              <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+              <path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6" />
+            </svg>
+            <span id="btn-speak-label">读题</span>
+          </button>
+        </section>
+
+        <!-- 操作台区 -->
+        <section id="practice-workbench-card" class="panel-card workbench-card" aria-label="数量关系操作台">
+          <div class="section-head">
+            <div class="section-title-group">
+              <span id="workbench-label" class="section-label">操作台</span>
+              <span id="step-badge" class="step-badge" hidden></span>
+            </div>
+            <span id="workbench-hint" class="section-hint">先点下方词块，再点虚线槽位放入</span>
+          </div>
+          <div id="slot-container" class="slot-row" role="group" aria-label="数量关系槽位"></div>
+          <div id="abstract-formula-card" class="abstract-formula-card" hidden>
+            <span class="abstract-formula-tag">数量关系规律</span>
+            <strong id="abstract-formula-text" class="abstract-formula-text"></strong>
+            <span id="concrete-formula-sub" class="concrete-formula-sub" hidden></span>
+          </div>
+          <div id="practice-feedback" class="practice-feedback" role="status" aria-live="polite" hidden></div>
+        </section>
+
+        <!-- SVG 草图折叠区 -->
+        <section id="practice-sketch-drawer" class="sketch-drawer" aria-label="草图区">
+          <button type="button" id="btn-toggle-sketch" class="sketch-toggle-btn" aria-expanded="false" aria-controls="sketch-panel">
+            <span class="sketch-toggle-left">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="3" />
+                <path d="M7 15l3-4 3 3 4-5" />
+              </svg>
+              <span id="sketch-toggle-label">查看草图</span>
+            </span>
+            <svg class="sketch-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+          <div id="sketch-panel" class="sketch-panel" hidden>
+            <div id="sketch-canvas-host" class="sketch-canvas-host"></div>
+          </div>
+        </section>
+
+        <!-- 词块池 / 关系式模板区 -->
+        <section id="practice-pool-card" class="panel-card chip-pool-card" aria-label="词块池">
+          <div class="section-head">
+            <span id="pool-label" class="section-label">词块池</span>
+            <span id="selection-hint" class="section-hint">点击一个词块选中</span>
+          </div>
+          <div id="chip-pool" class="chip-pool" role="group" aria-label="可选词块"></div>
+        </section>
+
+        <!-- 本轮 5 题完成小结 -->
+        <section id="session-complete" class="panel-card session-complete-card" aria-label="本轮完成" hidden>
+          <div class="complete-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="38" height="38">
+              <path
+                fill="currentColor"
+                d="M12 2.5l2.85 5.77 6.37.93-4.61 4.49 1.09 6.35L12 17.04l-5.7 3 1.09-6.35L2.78 9.2l6.37-.93L12 2.5z"
+              />
+            </svg>
+          </div>
+          <h3 class="complete-title">本轮 5 题完成！</h3>
+          <p class="complete-subtitle">你又把数量关系看得更清楚啦！</p>
+          <div class="stats-summary complete-stats">
+            <div class="summary-item">
+              <span id="complete-correct" class="summary-value">5/5</span>
+              <span class="summary-label">完成题数</span>
+            </div>
+            <div class="summary-item">
+              <span id="complete-stars" class="summary-value">+0</span>
+              <span class="summary-label">本轮星星</span>
+            </div>
+            <div class="summary-item">
+              <span id="complete-streak" class="summary-value">1天</span>
+              <span class="summary-label">当前连胜</span>
+            </div>
+          </div>
+          <div class="complete-actions">
+            <button type="button" id="btn-play-again" class="action-btn action-btn-primary">再练 5 题</button>
+            <button type="button" id="btn-complete-home" class="action-btn action-btn-secondary">返回首页</button>
+          </div>
+        </section>
+      </main>
+
+      <footer id="practice-actions" class="practice-actions" aria-label="操作按钮">
+        <button type="button" id="btn-hint" class="action-btn action-btn-secondary">提示</button>
+        <button type="button" id="btn-reset-slots" class="action-btn action-btn-secondary">重摆</button>
+        <button type="button" id="btn-submit-answer" class="action-btn action-btn-primary">确定</button>
+      </footer>
+    </section>
+  </div>
+
+  <!-- 家长面板弹窗 -->
+  <div id="modal-parent" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="parent-modal-title" hidden>
+    <div class="modal-card">
+      <header class="modal-header">
+        <div>
+          <h2 id="parent-modal-title" class="modal-title">家长面板</h2>
+          <p class="modal-subtitle">学习进度与易错点记录（保存在本机浏览器）</p>
+        </div>
+        <button type="button" id="btn-close-parent" class="modal-close-btn" aria-label="关闭家长面板">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </header>
+
+      <div class="modal-body">
+        <div class="stats-summary" aria-label="学习概览">
+          <div class="summary-item">
+            <span id="parent-stars" class="summary-value">0</span>
+            <span class="summary-label">总星星数</span>
+          </div>
+          <div class="summary-item">
+            <span id="parent-streak" class="summary-value">0</span>
+            <span class="summary-label">连胜天数</span>
+          </div>
+          <div class="summary-item">
+            <span id="parent-practiced" class="summary-value">0</span>
+            <span class="summary-label">已练题数</span>
+          </div>
+        </div>
+
+        <section class="modal-section" aria-label="易错标签统计">
+          <h3 class="modal-section-title">易错标签统计（errorTag）</h3>
+          <div id="error-tag-list" class="error-tag-list"></div>
+          <button type="button" id="btn-practice-wrong" class="parent-practice-wrong-btn" disabled>
+            只练错题（暂无错题记录）
+          </button>
+        </section>
+
+        <section class="modal-section" aria-label="进度备份与管理">
+          <h3 class="modal-section-title">进度备份与管理</h3>
+          <div class="modal-btn-row">
+            <button type="button" id="btn-export-json" class="parent-action-btn">导出进度 JSON</button>
+            <button type="button" id="btn-import-json" class="parent-action-btn">导入进度 JSON</button>
+            <input type="file" id="input-import-json" accept=".json,application/json" hidden />
+            <button type="button" id="btn-reset-progress" class="parent-action-btn parent-action-danger">重置全部进度</button>
+          </div>
+
+          <div id="reset-confirm-bar" class="reset-confirm-bar" hidden>
+            <p class="reset-confirm-text">确定要清空所有星星、连胜记录和错题统计吗？此操作无法撤销。</p>
+            <div class="reset-confirm-actions">
+              <button type="button" id="btn-cancel-reset" class="parent-action-btn">取消</button>
+              <button type="button" id="btn-confirm-reset" class="parent-action-btn parent-action-danger-solid">确认清空</button>
+            </div>
+          </div>
+
+          <p id="parent-feedback" class="parent-feedback" role="status" aria-live="polite" hidden></p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

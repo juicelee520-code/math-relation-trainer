@@ -1,0 +1,505 @@
+{
+  "version": 3,
+  "meta": {
+    "grade": 3,
+    "title": "小学三年级数量关系式训练题库（12道种子题）"
+  },
+  "questions": [
+    {
+      "id": "q01",
+      "category": "multiple",
+      "errorTag": "see_multiple_always_multiply",
+      "text": "哥哥有 24 张贴纸，是妹妹的 3 倍，妹妹有多少张贴纸？",
+      "maskedText": "哥哥有 ■ 张贴纸，是妹妹的 ▲ 倍，妹妹有多少张贴纸？",
+      "keywords": ["是妹妹的", "倍", "妹妹有多少张"],
+      "visual": {
+        "type": "multiple_bar",
+        "baseLabel": "妹妹",
+        "baseValue": "?张",
+        "targetLabel": "哥哥",
+        "targetValue": "24张",
+        "multiple": 3,
+        "caption": "哥哥的24张里有3份妹妹那么多，求1份用除法"
+      },
+      "steps": [
+        {
+          "stepTitle": "给算式穿衣服：找出每个数字的意思",
+          "equation": "24 ÷ 3 = 8",
+          "equationChoices": ["24 ÷ 3 = 8", "24 × 3 = 72", "24 − 3 = 21"],
+          "operator": "÷",
+          "mapping": [
+            { "number": 24, "label": "哥哥的贴纸" },
+            { "number": 3, "label": "倍数" },
+            { "number": 8, "label": "妹妹的贴纸" }
+          ],
+          "formula": ["哥哥的贴纸", "÷", "倍数", "=", "妹妹的贴纸"],
+          "abstractFormula": "几倍数 ÷ 倍数 = 1倍数",
+          "templateId": "multiple_find_base",
+          "distractors": ["贴纸总张数", "哥哥比妹妹多的张数"]
+        }
+      ],
+      "hintText": "“哥哥是妹妹的 3 倍”说明哥哥多、妹妹少。已经知道多的哥哥有 24 张，求少的妹妹（1份），不能见倍就乘，要用除法：24 除以 3。"
+    },
+    {
+      "id": "q02",
+      "category": "multiple",
+      "errorTag": "see_multiple_always_multiply",
+      "text": "书架上有 36 本故事书，故事书是漫画书的 4 倍，漫画书有多少本？",
+      "maskedText": "书架上有 ■ 本故事书，故事书是漫画书的 ▲ 倍，漫画书有多少本？",
+      "keywords": ["故事书是漫画书的", "倍", "漫画书有多少本"],
+      "visual": {
+        "type": "multiple_bar",
+        "baseLabel": "漫画书",
+        "baseValue": "?本",
+        "targetLabel": "故事书",
+        "targetValue": "36本",
+        "multiple": 4,
+        "caption": "故事书的36本相当于4份漫画书，求1份用除法"
+      },
+      "steps": [
+        {
+          "stepTitle": "给算式穿衣服：找出每个数字的意思",
+          "equation": "36 ÷ 4 = 9",
+          "equationChoices": ["36 ÷ 4 = 9", "36 × 4 = 144", "36 − 4 = 32"],
+          "operator": "÷",
+          "mapping": [
+            { "number": 36, "label": "故事书本数" },
+            { "number": 4, "label": "倍数" },
+            { "number": 9, "label": "漫画书本数" }
+          ],
+          "formula": ["故事书本数", "÷", "倍数", "=", "漫画书本数"],
+          "abstractFormula": "几倍数 ÷ 倍数 = 1倍数",
+          "templateId": "multiple_find_base",
+          "distractors": ["两种书总本数", "相差本数"]
+        }
+      ],
+      "hintText": "“故事书是漫画书的 4 倍”说明漫画书是 1 份，故事书是 4 份。已经知道 4 份是 36 本，求 1 份漫画书要用除法：36 除以 4。"
+    },
+    {
+      "id": "q03",
+      "category": "multiple",
+      "errorTag": "see_multiple_always_multiply",
+      "text": "体育室有 45 个篮球，篮球个数是排球的 5 倍，排球有多少个？",
+      "maskedText": "体育室有 ■ 个篮球，篮球个数是排球的 ▲ 倍，排球有多少个？",
+      "keywords": ["篮球个数是排球的", "倍", "排球有多少个"],
+      "visual": {
+        "type": "multiple_bar",
+        "baseLabel": "排球",
+        "baseValue": "?个",
+        "targetLabel": "篮球",
+        "targetValue": "45个",
+        "multiple": 5,
+        "caption": "45个篮球正好是排球的5份，求排球（1份）用除法"
+      },
+      "steps": [
+        {
+          "stepTitle": "给算式穿衣服：找出每个数字的意思",
+          "equation": "45 ÷ 5 = 9",
+          "equationChoices": ["45 ÷ 5 = 9", "45 × 5 = 225", "45 − 5 = 40"],
+          "operator": "÷",
+          "mapping": [
+            { "number": 45, "label": "篮球个数" },
+            { "number": 5, "label": "倍数" },
+            { "number": 9, "label": "排球个数" }
+          ],
+          "formula": ["篮球个数", "÷", "倍数", "=", "排球个数"],
+          "abstractFormula": "几倍数 ÷ 倍数 = 1倍数",
+          "templateId": "multiple_find_base",
+          "distractors": ["球的总个数", "相差个数"]
+        }
+      ],
+      "hintText": "篮球是排球的 5 倍，所以排球是较少的 1 份。已知 5 份篮球是 45 个，求 1 份排球不能见倍就乘，要用 45 除以 5。"
+    },
+    {
+      "id": "q04",
+      "category": "multiple",
+      "errorTag": "multiple_direction_mix",
+      "text": "花园里有 7 朵红花，黄花的朵数是红花的 5 倍，黄花有多少朵？",
+      "maskedText": "花园里有 ■ 朵红花，黄花的朵数是红花的 ▲ 倍，黄花有多少朵？",
+      "keywords": ["黄花的朵数是红花的", "倍", "黄花有多少朵"],
+      "visual": {
+        "type": "multiple_bar",
+        "baseLabel": "红花",
+        "baseValue": "7朵",
+        "targetLabel": "黄花",
+        "targetValue": "?朵",
+        "multiple": 5,
+        "caption": "红花是1份（7朵），黄花有5份，求几份用乘法"
+      },
+      "steps": [
+        {
+          "stepTitle": "给算式穿衣服：找出每个数字的意思",
+          "equation": "7 × 5 = 35",
+          "equationChoices": ["7 × 5 = 35", "7 + 5 = 12", "7 − 5 = 2"],
+          "operator": "×",
+          "mapping": [
+            { "number": 7, "label": "红花朵数" },
+            { "number": 5, "label": "倍数" },
+            { "number": 35, "label": "黄花朵数" }
+          ],
+          "formula": ["红花朵数", "×", "倍数", "=", "黄花朵数"],
+          "abstractFormula": "1倍数 × 倍数 = 几倍数",
+          "templateId": "multiple_find_target",
+          "distractors": ["花的总朵数", "相差朵数"]
+        }
+      ],
+      "hintText": "“黄花是红花的 5 倍”说明红花是 1 份。已经知道 1 份红花是 7 朵，求 5 份黄花就是求 5 个 7 是多少，用乘法：7 乘 5。"
+    },
+    {
+      "id": "q05",
+      "category": "compare",
+      "errorTag": "see_more_always_add",
+      "text": "果园里有 35 棵苹果树，苹果树比梨树多 8 棵，梨树有多少棵？",
+      "maskedText": "果园里有 ■ 棵苹果树，苹果树比梨树多 ▲ 棵，梨树有多少棵？",
+      "keywords": ["苹果树比梨树多", "梨树有多少棵"],
+      "visual": {
+        "type": "compare_bar",
+        "largeLabel": "苹果树",
+        "largeValue": "35棵",
+        "smallLabel": "梨树",
+        "smallValue": "?棵",
+        "diffLabel": "多8棵",
+        "ask": "small",
+        "caption": "苹果树多、梨树少，求少的梨树要用减法"
+      },
+      "steps": [
+        {
+          "stepTitle": "给算式穿衣服：找出每个数字的意思",
+          "equation": "35 − 8 = 27",
+          "equationChoices": ["35 − 8 = 27", "35 + 8 = 43", "35 + 35 − 8 = 62"],
+          "operator": "−",
+          "mapping": [
+            { "number": 35, "label": "苹果树棵数" },
+            { "number": 8, "label": "多出的棵数" },
+            { "number": 27, "label": "梨树棵数" }
+          ],
+          "formula": ["苹果树棵数", "−", "多出的棵数", "=", "梨树棵数"],
+          "abstractFormula": "较大数 − 相差数 = 较小数",
+          "templateId": "compare_find_small",
+          "distractors": ["两种树总棵数", "又种的棵数"]
+        }
+      ],
+      "hintText": "看到“多 8 棵”别急着加！苹果树比梨树多，说明梨树更少。求较少的梨树，要从苹果树的 35 棵里减去多出的 8 棵。"
+    },
+    {
+      "id": "q06",
+      "category": "compare",
+      "errorTag": "see_more_always_add",
+      "text": "图书角有 64 本科技书，科技书比童话书多 18 本，童话书有多少本？",
+      "maskedText": "图书角有 ■ 本科技书，科技书比童话书多 ▲ 本，童话书有多少本？",
+      "keywords": ["科技书比童话书多", "童话书有多少本"],
+      "visual": {
+        "type": "compare_bar",
+        "largeLabel": "科技书",
+        "largeValue": "64本",
+        "smallLabel": "童话书",
+        "smallValue": "?本",
+        "diffLabel": "多18本",
+        "ask": "small",
+        "caption": "科技书比童话书多，说明童话书更少，用减法"
+      },
+      "steps": [
+        {
+          "stepTitle": "给算式穿衣服：找出每个数字的意思",
+          "equation": "64 − 18 = 46",
+          "equationChoices": ["64 − 18 = 46", "64 + 18 = 82", "64 + 64 − 18 = 110"],
+          "operator": "−",
+          "mapping": [
+            { "number": 64, "label": "科技书本数" },
+            { "number": 18, "label": "多出的本数" },
+            { "number": 46, "label": "童话书本数" }
+          ],
+          "formula": ["科技书本数", "−", "多出的本数", "=", "童话书本数"],
+          "abstractFormula": "较大数 − 相差数 = 较小数",
+          "templateId": "compare_find_small",
+          "distractors": ["图书总本数", "借走的本数"]
+        }
+      ],
+      "hintText": "科技书比童话书多 18 本，也就是童话书比科技书少 18 本。求少的童话书不能见多就加，要用 64 减 18。"
+    },
+    {
+      "id": "q07",
+      "category": "compare",
+      "errorTag": "see_less_always_subtract",
+      "text": "跑步比赛中，小明跑了 42 米，比小红少跑 13 米，小红跑了多少米？",
+      "maskedText": "跑步比赛中，小明跑了 ■ 米，比小红少跑 ▲ 米，小红跑了多少米？",
+      "keywords": ["比小红少跑", "小红跑了多少米"],
+      "visual": {
+        "type": "compare_bar",
+        "largeLabel": "小红",
+        "largeValue": "?米",
+        "smallLabel": "小明",
+        "smallValue": "42米",
+        "diffLabel": "少13米",
+        "ask": "large",
+        "caption": "小明比小红少，说明小红跑得更多，求多的用加法"
+      },
+      "steps": [
+        {
+          "stepTitle": "给算式穿衣服：找出每个数字的意思",
+          "equation": "42 + 13 = 55",
+          "equationChoices": ["42 + 13 = 55", "42 − 13 = 29", "42 + 42 − 13 = 71"],
+          "operator": "+",
+          "mapping": [
+            { "number": 42, "label": "小明跑的米数" },
+            { "number": 13, "label": "相差米数" },
+            { "number": 55, "label": "小红跑的米数" }
+          ],
+          "formula": ["小明跑的米数", "+", "相差米数", "=", "小红跑的米数"],
+          "abstractFormula": "较小数 + 相差数 = 较大数",
+          "templateId": "compare_find_large",
+          "distractors": ["两人总米数", "剩下的米数"]
+        }
+      ],
+      "hintText": "看到“少 13 米”别急着减！小明比小红少，说明小红跑得比小明多。求较多的小红，要用小明的 42 米加上相差的 13 米。"
+    },
+    {
+      "id": "q08",
+      "category": "compare",
+      "errorTag": "see_less_always_subtract",
+      "text": "篮子里有 28 个鸡蛋，鸡蛋比鸭蛋少 12 个，鸭蛋有多少个？",
+      "maskedText": "篮子里有 ■ 个鸡蛋，鸡蛋比鸭蛋少 ▲ 个，鸭蛋有多少个？",
+      "keywords": ["鸡蛋比鸭蛋少", "鸭蛋有多少个"],
+      "visual": {
+        "type": "compare_bar",
+        "largeLabel": "鸭蛋",
+        "largeValue": "?个",
+        "smallLabel": "鸡蛋",
+        "smallValue": "28个",
+        "diffLabel": "少12个",
+        "ask": "large",
+        "caption": "鸡蛋比鸭蛋少，说明鸭蛋更多，求多的用加法"
+      },
+      "steps": [
+        {
+          "stepTitle": "给算式穿衣服：找出每个数字的意思",
+          "equation": "28 + 12 = 40",
+          "equationChoices": ["28 + 12 = 40", "28 − 12 = 16", "28 + 28 − 12 = 44"],
+          "operator": "+",
+          "mapping": [
+            { "number": 28, "label": "鸡蛋个数" },
+            { "number": 12, "label": "相差个数" },
+            { "number": 40, "label": "鸭蛋个数" }
+          ],
+          "formula": ["鸡蛋个数", "+", "相差个数", "=", "鸭蛋个数"],
+          "abstractFormula": "较小数 + 相差数 = 较大数",
+          "templateId": "compare_find_large",
+          "distractors": ["蛋的总个数", "打破的个数"]
+        }
+      ],
+      "hintText": "鸡蛋比鸭蛋少 12 个，反过来就是鸭蛋比鸡蛋多 12 个。求多的鸭蛋不能见少就减，要用加法：28 加 12。"
+    },
+    {
+      "id": "q09",
+      "category": "two_step",
+      "errorTag": "two_step_missing_bridge",
+      "bridgeWord": "蛋糕总块数",
+      "bridgeDistractors": ["每盒块数", "小朋友人数", "每人分到块数"],
+      "text": "妈妈买了 3 盒蛋糕，每盒有 6 块，平均分给 9 个小朋友，每人能分到几块？",
+      "maskedText": "妈妈买了 ■ 盒蛋糕，每盒有 ▲ 块，平均分给 ● 个小朋友，每人能分到几块？",
+      "keywords": ["每盒", "平均分给", "每人能分到几块"],
+      "visual": {
+        "type": "equal_groups",
+        "groups": 3,
+        "perGroup": 6,
+        "unit": "块",
+        "itemLabel": "每盒6块",
+        "bridgeLabel": "蛋糕总块数（18块）",
+        "step2Note": "再平均分给 9 人 → 每人 ? 块",
+        "caption": "先求3盒蛋糕的总块数（桥梁），再平均分给9人"
+      },
+      "steps": [
+        {
+          "stepTitle": "第 1 步：先找桥梁（蛋糕总块数）",
+          "equation": "6 × 3 = 18",
+          "equationChoices": ["6 × 3 = 18", "6 + 3 = 9", "6 ÷ 3 = 2"],
+          "operator": "×",
+          "mapping": [
+            { "number": 6, "label": "每盒块数" },
+            { "number": 3, "label": "盒数" },
+            { "number": 18, "label": "蛋糕总块数" }
+          ],
+          "formula": ["每盒块数", "×", "盒数", "=", "蛋糕总块数"],
+          "abstractFormula": "每份数 × 份数 = 总数",
+          "templateId": "groups_find_total",
+          "distractors": ["小朋友人数", "每人分到块数"]
+        },
+        {
+          "stepTitle": "第 2 步：用桥梁算结果（每人分几块）",
+          "equation": "18 ÷ 9 = 2",
+          "equationChoices": ["18 ÷ 9 = 2", "18 × 9 = 162", "18 − 9 = 9"],
+          "operator": "÷",
+          "mapping": [
+            { "number": 18, "label": "蛋糕总块数" },
+            { "number": 9, "label": "小朋友人数" },
+            { "number": 2, "label": "每人分到块数" }
+          ],
+          "formula": ["蛋糕总块数", "÷", "小朋友人数", "=", "每人分到块数"],
+          "abstractFormula": "总数 ÷ 份数 = 每份数",
+          "templateId": "groups_find_per",
+          "distractors": ["盒数", "每盒块数"]
+        }
+      ],
+      "hintText": "分给 9 个小朋友前，得先知道一共有多少块蛋糕！先用每盒 6 块乘 3 盒算出蛋糕总块数，再除以 9 个小朋友。"
+    },
+    {
+      "id": "q10",
+      "category": "two_step",
+      "errorTag": "two_step_missing_bridge",
+      "bridgeWord": "笔记本总本数",
+      "bridgeDistractors": ["每包本数", "班级数", "每班分到本数"],
+      "text": "学校买了 5 包笔记本，每包有 4 本，平均分给 2 个班，每个班分到多少本？",
+      "maskedText": "学校买了 ■ 包笔记本，每包有 ▲ 本，平均分给 ● 个班，每个班分到多少本？",
+      "keywords": ["每包", "平均分给", "每个班分到多少本"],
+      "visual": {
+        "type": "equal_groups",
+        "groups": 5,
+        "perGroup": 4,
+        "unit": "本",
+        "itemLabel": "每包4本",
+        "bridgeLabel": "笔记本总本数（20本）",
+        "step2Note": "再平均分给 2 个班 → 每班 ? 本",
+        "caption": "先求5包一共有多少本（桥梁），再平均分给2个班"
+      },
+      "steps": [
+        {
+          "stepTitle": "第 1 步：先找桥梁（笔记本总本数）",
+          "equation": "4 × 5 = 20",
+          "equationChoices": ["4 × 5 = 20", "4 + 5 = 9", "5 − 4 = 1"],
+          "operator": "×",
+          "mapping": [
+            { "number": 4, "label": "每包本数" },
+            { "number": 5, "label": "包数" },
+            { "number": 20, "label": "笔记本总本数" }
+          ],
+          "formula": ["每包本数", "×", "包数", "=", "笔记本总本数"],
+          "abstractFormula": "每份数 × 份数 = 总数",
+          "templateId": "groups_find_total",
+          "distractors": ["班级数", "每班分到本数"]
+        },
+        {
+          "stepTitle": "第 2 步：用桥梁算结果（每班分几本）",
+          "equation": "20 ÷ 2 = 10",
+          "equationChoices": ["20 ÷ 2 = 10", "20 × 2 = 40", "20 − 2 = 18"],
+          "operator": "÷",
+          "mapping": [
+            { "number": 20, "label": "笔记本总本数" },
+            { "number": 2, "label": "班级数" },
+            { "number": 10, "label": "每班分到本数" }
+          ],
+          "formula": ["笔记本总本数", "÷", "班级数", "=", "每班分到本数"],
+          "abstractFormula": "总数 ÷ 份数 = 每份数",
+          "templateId": "groups_find_per",
+          "distractors": ["每包本数", "包数"]
+        }
+      ],
+      "hintText": "要分给 2 个班，先算出一共买了多少本笔记本！用每包 4 本乘 5 包得到总本数，再平均分给 2 个班。"
+    },
+    {
+      "id": "q11",
+      "category": "two_step",
+      "errorTag": "two_step_missing_bridge",
+      "bridgeWord": "买钢笔总价",
+      "bridgeDistractors": ["每支价钱", "付出的钱", "找回的钱"],
+      "text": "乐乐买了 3 支钢笔，每支 8 元，付给售货员 50 元，应找回多少元？",
+      "maskedText": "乐乐买了 ■ 支钢笔，每支 ▲ 元，付给售货员 ● 元，应找回多少元？",
+      "keywords": ["每支", "付给售货员", "应找回多少元"],
+      "visual": {
+        "type": "equal_groups",
+        "groups": 3,
+        "perGroup": 8,
+        "unit": "元",
+        "itemLabel": "每支8元",
+        "bridgeLabel": "买钢笔总价（24元）",
+        "step2Note": "付的 50 元 − 总价 → 找回 ? 元",
+        "caption": "先算3支钢笔一共花多少元（桥梁），再用50元减去总价"
+      },
+      "steps": [
+        {
+          "stepTitle": "第 1 步：先找桥梁（买钢笔总价）",
+          "equation": "8 × 3 = 24",
+          "equationChoices": ["8 × 3 = 24", "8 + 3 = 11", "8 − 3 = 5"],
+          "operator": "×",
+          "mapping": [
+            { "number": 8, "label": "每支价钱" },
+            { "number": 3, "label": "钢笔支数" },
+            { "number": 24, "label": "买钢笔总价" }
+          ],
+          "formula": ["每支价钱", "×", "钢笔支数", "=", "买钢笔总价"],
+          "abstractFormula": "单价 × 数量 = 总价",
+          "templateId": "groups_find_total",
+          "distractors": ["付出的钱", "找回的钱"]
+        },
+        {
+          "stepTitle": "第 2 步：用桥梁算结果（应找回多少元）",
+          "equation": "50 − 24 = 26",
+          "equationChoices": ["50 − 24 = 26", "50 + 24 = 74", "50 − 8 = 42"],
+          "operator": "−",
+          "mapping": [
+            { "number": 50, "label": "付出的钱" },
+            { "number": 24, "label": "买钢笔总价" },
+            { "number": 26, "label": "找回的钱" }
+          ],
+          "formula": ["付出的钱", "−", "买钢笔总价", "=", "找回的钱"],
+          "abstractFormula": "付出的钱 − 花掉的总价 = 找回的钱",
+          "templateId": "part_find_remain",
+          "distractors": ["每支价钱", "钢笔支数"]
+        }
+      ],
+      "hintText": "算找回多少钱，必须先算出 3 支钢笔一共花了多少钱！先用每支 8 元乘 3 支算出总价，再用付出的 50 元减去总价。"
+    },
+    {
+      "id": "q12",
+      "category": "two_step",
+      "errorTag": "two_step_missing_bridge",
+      "bridgeWord": "总人数",
+      "bridgeDistractors": ["男生人数", "每组人数", "分成的组数"],
+      "text": "三（1）班参加植树的有男生 16 人，女生 14 人，每 5 人分一组，一共可以分几组？",
+      "maskedText": "三（1）班参加植树的有男生 ■ 人，女生 ▲ 人，每 ● 人分一组，一共可以分几组？",
+      "keywords": ["男生", "女生", "分一组", "一共可以分几组"],
+      "visual": {
+        "type": "equal_groups",
+        "groups": 6,
+        "perGroup": 5,
+        "unit": "人",
+        "itemLabel": "每组5人",
+        "bridgeLabel": "总人数（16+14=30人）",
+        "step2Note": "总人数 30 人，每 5 人一组 → 分 ? 组",
+        "caption": "先把男生和女生合起来求总人数（桥梁），再每5人分一组"
+      },
+      "steps": [
+        {
+          "stepTitle": "第 1 步：先找桥梁（参加总人数）",
+          "equation": "16 + 14 = 30",
+          "equationChoices": ["16 + 14 = 30", "16 − 14 = 2", "16 + 14 + 5 = 35"],
+          "operator": "+",
+          "mapping": [
+            { "number": 16, "label": "男生人数" },
+            { "number": 14, "label": "女生人数" },
+            { "number": 30, "label": "总人数" }
+          ],
+          "formula": ["男生人数", "+", "女生人数", "=", "总人数"],
+          "abstractFormula": "部分数 + 另一部分数 = 总数",
+          "templateId": "part_find_total",
+          "distractors": ["每组人数", "分成的组数"]
+        },
+        {
+          "stepTitle": "第 2 步：用桥梁算结果（一共分几组）",
+          "equation": "30 ÷ 5 = 6",
+          "equationChoices": ["30 ÷ 5 = 6", "30 − 5 = 25", "30 × 5 = 150"],
+          "operator": "÷",
+          "mapping": [
+            { "number": 30, "label": "总人数" },
+            { "number": 5, "label": "每组人数" },
+            { "number": 6, "label": "分成的组数" }
+          ],
+          "formula": ["总人数", "÷", "每组人数", "=", "分成的组数"],
+          "abstractFormula": "总数 ÷ 每份数 = 份数",
+          "templateId": "groups_find_count",
+          "distractors": ["男生人数", "女生人数"]
+        }
+      ],
+      "hintText": "要按每 5 人分组，得先知道男女生一共有多少人！先把男生 16 人和女生 14 人相加得到总人数，再除以每组 5 人。"
+    }
+  ]
+}
